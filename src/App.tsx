@@ -50,6 +50,7 @@ export const COURSE_CONFIG = {
       'No experience needed. Our guided, beginner-friendly online course teaches teens the fundamentals of software development, problem-solving, and how to use AI responsibly to build real apps.',
     primaryCta: 'Register Your Teen',
     secondaryCta: 'View Course Plan',
+    registrationNote: 'Registration open now – Jan 31 · Course starts in February',
     imageSrc: '/hero-teen-laptop.jpg',
     imageAlt: 'Teenager focused on learning software development on a laptop at a tidy desk',
   },
@@ -89,7 +90,7 @@ export const COURSE_CONFIG = {
     eyebrow: 'COURSE PLAN',
     title: 'A Structured 3-Month Learning Path',
     subtitle:
-      'Six progressive two-week modules taking your teen from core coding fundamentals to using AI responsibly to build and present a real app.',
+      'From core coding fundamentals and AI-assisted app building to an introduction to React, Backend, React Native, and Databases — preparing every graduate to choose their next-level path.',
     weeks: [
       {
         week: 'Weeks 1–2',
@@ -137,15 +138,34 @@ export const COURSE_CONFIG = {
         ],
       },
       {
-        week: 'Weeks 11–12',
-        title: 'Project Polish, Presentation & Certificate',
+        week: 'Week 11',
+        title: 'Intro to React, Backend, React Native & Databases',
         outcomes: [
-          'Refine usability, test edge cases, and publish their finished project online.',
-          'Present their work in a supportive demo session to build communication skills.',
-          'Graduate with a verified trazdev Certificate of Completion and next-step roadmap.',
+          'Explore how modern web and mobile apps are built using React and React Native.',
+          'Understand how Backend servers, APIs, and Databases power real-world applications.',
+          'See how each specialization works in practice to usher students smoothly into the next level.',
+        ],
+      },
+      {
+        week: 'Week 12',
+        title: 'Project Polish, Path Selection & Graduation',
+        outcomes: [
+          'Refine usability, polish their final project, and present it in a supportive demo session.',
+          'Guide every graduand to select their preferred next-level specialization path (Frontend/React, Mobile/React Native, or Backend & Databases).',
+          'Graduate with a verified trazdev Certificate of Completion and a personalized next-level roadmap.',
         ],
       },
     ],
+    graduationPaths: {
+      label: 'NEXT-LEVEL PATHWAYS FOR GRADUANDS',
+      description:
+        'After completing the final module, every graduand selects their preferred specialization track to advance into the next level:',
+      tracks: [
+        { name: 'Frontend Web (React)', detail: 'Modern interactive web applications' },
+        { name: 'Mobile Apps (React Native)', detail: 'iOS & Android app development' },
+        { name: 'Backend & Databases', detail: 'APIs, servers, and data systems' },
+      ],
+    },
   },
 
   pricing: {
@@ -153,7 +173,7 @@ export const COURSE_CONFIG = {
     title: 'Flexible, All-Inclusive Cohort Tuition',
     subtitle:
       'Choose a one-time payment to save ₦10,000, or spread tuition cleanly across 3 monthly payments.',
-    cohortLabel: 'Next Cohort Starts: May 2026',
+    cohortLabel: 'Course Starts: February · Registration Closes Jan 31',
     scheduleNote: '3 months · 2 live sessions per week (Weekends or Weekday Evenings)',
     plans: {
       oneTime: {
@@ -215,10 +235,10 @@ export const COURSE_CONFIG = {
   },
 
   registration: {
-    eyebrow: 'ENROLLMENT',
+    eyebrow: 'FEBRUARY COHORT ENROLLMENT',
     title: 'Reserve Your Teen’s Spot',
     subtitle:
-      'Complete the short form below. We will prepare your registration summary so you can confirm directly with our admissions team on WhatsApp.',
+      'Registration is open now until the end of January for our February cohort. Complete the short form below to send your details directly to our admissions team on WhatsApp.',
     scheduleOptions: ['Weekends', 'Weekday Evenings'] as const,
   },
 }
@@ -506,6 +526,14 @@ export default function App() {
                       {COURSE_CONFIG.hero.secondaryCta}
                     </motion.a>
                   </motion.div>
+
+                  <motion.p
+                    variants={fadeUp}
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#475569]"
+                  >
+                    <Calendar className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                    <span>{COURSE_CONFIG.hero.registrationNote}</span>
+                  </motion.p>
                 </motion.div>
 
                 {/* Clean, clutter-free hero photo card */}
@@ -691,6 +719,35 @@ export default function App() {
                     </motion.div>
                   )
                 })}
+              </motion.div>
+
+              {/* Next-Level Graduation Pathways */}
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT}
+                className="mt-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7"
+              >
+                <p className="text-xs font-semibold tracking-[0.18em] text-[#2563EB] uppercase">
+                  {COURSE_CONFIG.curriculum.graduationPaths.label}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+                  {COURSE_CONFIG.curriculum.graduationPaths.description}
+                </p>
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {COURSE_CONFIG.curriculum.graduationPaths.tracks.map((track) => (
+                    <div
+                      key={track.name}
+                      className="rounded-xl border border-slate-200 bg-white p-4"
+                    >
+                      <p className="font-display text-sm font-semibold text-[#0F172A]">
+                        {track.name}
+                      </p>
+                      <p className="mt-1 text-xs text-[#475569]">{track.detail}</p>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             </div>
           </section>
@@ -922,6 +979,35 @@ export default function App() {
                     </div>
                   )
                 })}
+              </motion.div>
+
+              {/* Next-Level Graduation Pathways */}
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={VIEWPORT}
+                className="mt-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-7"
+              >
+                <p className="text-xs font-semibold tracking-[0.18em] text-[#2563EB] uppercase">
+                  {COURSE_CONFIG.curriculum.graduationPaths.label}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569] sm:text-base">
+                  {COURSE_CONFIG.curriculum.graduationPaths.description}
+                </p>
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {COURSE_CONFIG.curriculum.graduationPaths.tracks.map((track) => (
+                    <div
+                      key={track.name}
+                      className="rounded-xl border border-slate-200 bg-white p-4"
+                    >
+                      <p className="font-display text-sm font-semibold text-[#0F172A]">
+                        {track.name}
+                      </p>
+                      <p className="mt-1 text-xs text-[#475569]">{track.detail}</p>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             </div>
           </section>
